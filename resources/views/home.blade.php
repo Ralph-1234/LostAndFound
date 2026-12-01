@@ -1,4 +1,4 @@
-@extends('layouts.main')
+<x-layout>
 
 @section('content')
 <!-- Hero Section -->
@@ -86,4 +86,4 @@
         @endforelse
     </div>
 </div>
-@endsection
+</x-layout>

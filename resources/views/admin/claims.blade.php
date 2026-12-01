@@ -1,6 +1,4 @@
-@extends('layouts.main')
-
-@section('content')
+<x-layout>
 <div class="flex justify-between items-center mb-6">
     <div>
         <h1 class="text-2xl font-bold text-gray-900">Claim Request Management</h1>
@@ -71,4 +69,4 @@
 <div class="mt-4">
     {{ $claims->links() }}
 </div>
-@endsection
+</x-layout>
