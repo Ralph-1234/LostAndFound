@@ -1,5 +1,4 @@
-@extends('layouts.main')
-
+<x-layout>
 @section('content')
 <div class="flex justify-between items-center mb-6">
     <h1 class="text-2xl font-bold text-gray-900">Admin Dashboard</h1>
@@ -97,4 +96,4 @@
 <div class="mt-4">
     {{ $items->links() }}
 </div>
-@endsection
+</x-layout>

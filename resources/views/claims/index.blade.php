@@ -1,4 +1,4 @@
-@extends('layouts.main')
+<x-layout>
 
 @section('content')
 <h1 class="text-2xl font-bold text-gray-900 mb-6">My Claim Requests (Found Items)</h1>
@@ -36,4 +36,4 @@
         </tbody>
     </table>
 </div>
-@endsection
+</x-layout>

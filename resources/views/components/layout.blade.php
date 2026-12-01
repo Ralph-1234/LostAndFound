@@ -18,15 +18,17 @@
 
             <div class="flex flex-wrap items-center gap-5 text-sm font-medium">
                 <a href="{{ route('home') }}" class="hover:text-red-300 hover:underline">Home</a>
+                <a href="{{ route('about') }}" class="hover:text-red-300 hover:underline">About</a>
                 <a href="{{ route('items.lost') }}" class="hover:text-red-300 hover:underline">Lost Items</a>
                 <a href="{{ route('items.found') }}" class="hover:text-red-300 hover:underline">Found Items</a>
+                
 
                 @auth
                     <!-- <a href="{{ route('items.create') }}" class="bg-green-500 hover:bg-green-600 text-blue-950 font-semibold px-1.5 py-1 rounded">
                         + Report Item
                     </a> -->
                     <a href="{{ route('claims.my') }}" class="hover:text-red-300 hover:underline">Claims</a>
-                    <a href="{{ route('profile.edit') }}" class="hover:text-red-300 hover:underline">Profile</a>
+                    {{-- <a href="{{ route('about') }}" class="hover:text-red-300 hover:underline">About</a> --}}
 
                     @if(auth()->user()->is_admin)
                         <a href="{{ route('admin.dashboard') }}" class="bg-red-600 hover:bg-red-300 hover:text-black px-2 py-1.5 rounded">
@@ -81,7 +83,7 @@
 
     <!-- Page Content -->
     <main class="max-w-7xl mx-auto px-4 py-8 grow w-full">
-        @yield('content')
+        {{ $slot }}
     </main>
 
     <footer class="bg-gray-600 text-white text-center py-4 text-sm">

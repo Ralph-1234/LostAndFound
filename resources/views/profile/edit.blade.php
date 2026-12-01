@@ -1,6 +1,6 @@
-@extends('layouts.main')
+{{-- (EDIT.BLADE.PHP) >> SUBJECT TO CHANGE, PROFILE TRANSFORMED TO PUBLIC PAGES FOR >> MISSION AND VISION --}}
+{{-- <x-layout>
 
-@section('content')
 <div class="max-w-xl mx-auto space-y-8">
     <div class="bg-white p-6 rounded-xl shadow-sm border">
         <h2 class="text-xl font-bold text-gray-900 mb-4">Profile Information</h2>
@@ -46,4 +46,4 @@
         </form>
     </div>
 </div>
-@endsection
+</x-layout> --}}
