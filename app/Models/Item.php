@@ -53,6 +53,6 @@ class Item extends Model
     }
 
     public function tags() {
-        return $this->belongsToMany(Tag::class)->withPivot(['tag_note', 'is_primary'])->withTimestamps();
+        return $this->belongsToMany(Tag::class)->withPivot(['tag_note'])->withTimestamps();
     }
 }

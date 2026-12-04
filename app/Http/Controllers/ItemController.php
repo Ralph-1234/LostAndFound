@@ -71,7 +71,7 @@ class ItemController extends Controller
     }
 
     // Store Item Report
-    public function store(Request $request)
+    public function store(StoreItemRequest $request)
     {
 
         $validated = $request->validated();
@@ -94,8 +94,7 @@ class ItemController extends Controller
         if (!empty($validated['tags'])) {
             foreach ($validated['tags'] as $index => $tagId) {
                 $item->tags()->attach($tagId, [
-                    'tag_note' => $validated['tag_note'] ?? 'Attached on report',
-                    'is_primary' => $index === 0,
+                    'tag_note' => $validated['tag_note'] ?? null,
                 ]);
             }
         }
@@ -127,31 +126,35 @@ class ItemController extends Controller
 
         $item->update($validated);
 
-        // Rubric: Pivot sync with extra columns
         $syncData = [];
         foreach ($validated['tags'] ?? [] as $index => $tagId) {
             $syncData[$tagId] = [
-                'tag_note' => $validated['tag_note'] ?? 'Updated tag',
-                'is_primary' => $index === 0,
+                'tag_note' => $validated['tag_note'] ?? null,
             ];
         }
         $item->tags()->sync($syncData);
 
-        return redirect()->route('items.show', $item)->with('success', 'Item updated successfully!');
+        return redirect()->route('items.my')->with('success', 'Item updated successfully!');
     }
 
-    // Rubric: updateExistingPivot endpoint
-    public function updatePivot(Request $request, Item $item, Tag $tag) {
+    public function updateTag(Request $request, Item $item)
+    {
         abort_unless($item->user_id === $request->user()->id || $request->user()->is_admin, 403);
-        $request->validate(['tag_note' => 'required|string|max:100']);
 
-        $item->tags()->updateExistingPivot($tag->id, [
-            'tag_note' => $request->tag_note,
-            'is_primary' => $request->boolean('is_primary'),
+        $validated = $request->validate([
+            'tags' => ['required', 'array'],
+            'tags.*.tag_note' => ['required', 'string', 'max:100'],
         ]);
 
-        return back()->with('success', 'Tag note updated!');
+        foreach ($validated['tags'] as $tagId => $data) {
+            $item->tags()->updateExistingPivot($tagId, [
+                'tag_note' => $data['tag_note'] ?? null,
+            ]);
+        }
+
+        return redirect()->route('items.my')->with('success', 'Tag notes updated!');
     }
+
 
     public function destroy(Request $request, Item $item) {
         abort_unless($item->user_id === $request->user()->id || $request->user()->is_admin, 403);
@@ -174,6 +177,16 @@ class ItemController extends Controller
         }
 
         return back()->with('success', 'Item status updated!');
+    }
+    public function myItems(Request $request)
+    {
+        $items = Item::with(['categoryModel', 'tags'])
+            ->withCount('claims')
+            ->where('user_id', $request->user()->id)
+            ->latest()
+            ->paginate(9);
+
+        return view('items.my-items', compact('items'));
     }
 }
 

@@ -12,7 +12,7 @@
         @auth
             @if(auth()->id() === $item->user_id || auth()->user()->is_admin)
                 <div class="flex gap-2">
-                    <a href="{{ route('items.edit', $item) }}" class="bg-amber-500 text-white px-3 py-1.5 rounded text-xs font-semibold">Edit</a>
+                    <a href="{{ route('items.edit', $item) }}" class="bg-gray-500 text-white px-3 py-1.5 rounded text-xs font-semibold">Edit</a>
                     <form method="POST" action="{{ route('items.destroy', $item) }}" onsubmit="return confirm('Delete item?')">
                         @csrf @method('DELETE')
                         <button type="submit" class="bg-red-600 text-white px-3 py-1.5 rounded text-xs font-semibold">Delete</button>
@@ -28,29 +28,41 @@
 
     <p class="text-gray-700">{{ $item->description }}</p>
 
-    <!-- Pivot Table Data + updateExistingPivot Form -->
-    <div class="border-t pt-4">
-        <h2 class="font-bold text-sm mb-3">Attached Tags & Pivot Details</h2>
-        @forelse($item->tags as $tag)
-            <div class="flex flex-wrap items-center justify-between bg-gray-50 p-2 rounded border mb-2 text-xs">
-                <div>
-                    <strong>#{{ $tag->name }}</strong> — Note: <em>{{ $tag->pivot->tag_note }}</em>
-                    @if($tag->pivot->is_primary) <span class="text-emerald-700 font-bold">[Primary]</span> @endif
-                </div>
+        <div class="border-t pt-4">
+        <h2 class="font-bold text-sm mb-3">Items Tags & Notes</h2>
+            @if($item->tags->isEmpty())
+                <p class="text-xs text-gray-500">No tags attached.</p>
+            @else
                 @auth
                     @if(auth()->id() === $item->user_id || auth()->user()->is_admin)
-                        <form method="POST" action="{{ route('items.tags.update', [$item, $tag]) }}" class="flex items-center gap-2">
-                            @csrf @method('PATCH')
-                            <input type="text" name="tag_note" value="{{ $tag->pivot->tag_note }}" class="border rounded px-2 py-1 text-xs">
-                            <label><input type="checkbox" name="is_primary" value="1" {{ $tag->pivot->is_primary ? 'checked' : '' }}> Primary</label>
-                            <button type="submit" class="bg-blue-900 text-white px-2 py-1 rounded">Update Pivot</button>
+                        <form method="POST" action="{{ route('items.tags.update', [$item, $item->tags->first()]) }}" class="space-y-3">
+                            @csrf
+                            @method('PATCH')
+
+                            @foreach($item->tags as $tag)
+                                <div class="flex flex-wrap items-center justify-between gap-3 bg-gray-50 p-3 rounded border text-xs">
+                                    <div>
+                                        <strong>#{{ $tag->name }}</strong>
+                                        @if($tag->pivot->tag_note) — Note: <em>{{ $tag->pivot->tag_note }}</em> @endif
+                                    </div>
+
+                                    <div>
+                                        <input type="text"
+                                            name="tags[{{ $tag->id }}][tag_note]"
+                                            value="{{ $tag->pivot->tag_note }}"
+                                            class="border rounded px-2 py-1 text-xs">
+                                    </div>
+                                </div>
+                            @endforeach
+
+                            <button type="submit" class="bg-gray-600 hover:bg-red-600 text-white px-4 py-2 rounded text-xs font-semibold">
+                                Save
+                            </button>
                         </form>
                     @endif
                 @endauth
-            </div>
-        @empty
-            <p class="text-xs text-gray-500">No tags attached.</p>
-        @endforelse
+            @endif
+
     </div>
 </div>
 </x-layout>

@@ -33,10 +33,11 @@ Route::middleware('auth')->group(function () {
     // Items (except index which uses lost/found)
     Route::resource('items', ItemController::class)->except(['index', 'show']);
     Route::patch('/items/{item}/status', [ItemController::class, 'updateStatus'])->name('items.status');
-    Route::patch('/items/{item}/tags/{tag}', [ItemController::class, 'updatePivot'])->name('items.tags.update');
+    Route::patch('/items/{item}/tags/{tag}', [ItemController::class, 'updateTag'])->name('items.tags.update');
 
     Route::post('/items/{item}/claim', [ClaimController::class, 'store'])->name('claims.store');
     Route::get('/my-claims', [ClaimController::class, 'myClaims'])->name('claims.my');
+    Route::get('/my-items', [ItemController::class, 'myItems'])->name('items.my');
 });
 
 // Admin Pages

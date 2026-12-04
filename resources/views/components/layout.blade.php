@@ -21,6 +21,8 @@
                 <a href="{{ route('about') }}" class="hover:text-red-300 hover:underline">About</a>
                 <a href="{{ route('items.lost') }}" class="hover:text-red-300 hover:underline">Lost Items</a>
                 <a href="{{ route('items.found') }}" class="hover:text-red-300 hover:underline">Found Items</a>
+                <a href="{{ route('items.my') }}" class="hover:text-red-300">My Reports</a>
+
                 
 
                 @auth
