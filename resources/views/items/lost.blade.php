@@ -1,5 +1,6 @@
 <x-layout>
 
+
 <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
     <div>
         <h1 class="text-2xl font-bold text-gray-900">Lost Items Directory</h1>
@@ -10,16 +11,16 @@
     <form method="GET" action="{{ route('items.lost') }}" class="flex flex-wrap gap-2">
         <input type="text" name="search" value="{{ request('search') }}" placeholder="Search title or location..."
                class="border rounded-lg px-3 py-2 text-sm">
-        <select name="category" class="border rounded-lg px-3 py-2 text-sm">
+        <select name="category_id" class="border rounded-lg px-3 py-2 text-sm">
             <option value="">All Categories</option>
-            @foreach(['Electronics', 'ID/Cards', 'Books', 'Bags', 'Keys', 'Clothing', 'Other'] as $cat)
-                <option value="{{ $cat }}" @selected(request('category') === $cat)>{{ $cat }}</option>
+            @foreach($categories as $cat)
+                <option value="{{ $cat->id }}" @selected((string) request('category_id') === (string) $cat->id)>{{ $cat->name }}</option>
             @endforeach
         </select>
         
         <select name="status" class="border rounded-lg px-3 py-2 text-sm">
             <option value="open" {{ request('status', 'open') === 'open' ? 'selected' : '' }}>Open Items</option>
-            <option value="resolved" {{ request('status') === 'resolved' ? 'selected' : '' }}>Resolved / Claimed</option>
+            <option value="resolved" {{ request('status') === 'resolved' ? 'selected' : '' }}>Resolved</option>
         </select>
 
         <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-500">Search</button>
@@ -37,35 +38,37 @@
                 @endif
                 <div class="p-5">
                     <div class="flex justify-between items-center mb-2">
-                        <span class="text-xs bg-red-100 text-red-800 px-2.5 py-0.5 rounded-full font-semibold">{{ $item->category }}</span>
+                        <a href="{{ route('categories.claims', $item->categoryModel) }}" class="text-xs bg-red-100 text-red-800 px-2.5 py-0.5 rounded-full font-semibold hover:bg-red-200">{{ $item->categoryModel->name }}</a>
                         <span class="text-xs uppercase font-bold {{ $item->status === 'resolved' ? 'text-green-600' : 'text-amber-600' }}">
                             {{ $item->status }}
                         </span>
                     </div>
                     <h2 class="text-lg font-bold text-gray-900">{{ $item->title }}</h2>
                     <p class="text-sm text-gray-600 mt-1">{{ $item->description }}</p>
+                    <x-tag-list :item="$item" />
                     <div class="mt-4 text-xs text-gray-500 space-y-1">
                         <p><strong>Last Seen:</strong> {{ $item->location }}</p>
                         <p><strong>Date Lost:</strong> {{ $item->date_reported->format('M d, Y') }}</p>
-                        <p><strong>Reported By:</strong> {{ $item->user->name }}</p>
                     </div>
                     @auth
-                        @if(auth()->id() === $item->user_id || auth()->user()->is_admin)
+                        @if($item->status === 'open' && (auth()->id() === $item->user_id || auth()->user()->is_admin))
                             <form method="POST" action="{{ route('items.status', $item) }}" class="mt-3 pt-3 border-t flex items-center justify-between gap-2">
                                 @csrf
                                 @method('PATCH')
-
-                                @if($item->status === 'open')
-                                    <input type="hidden" name="status" value="resolved">
-                                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-1.5 px-3 rounded text-xs font-semibold">
-                                        Mark as Claimed / Resolved
-                                    </button>
-                                @else
-                                    <input type="hidden" name="status" value="open">
-                                    <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-blue-950 py-1.5 px-3 rounded text-xs font-semibold">
-                                        Reopen Item
-                                    </button>
-                                @endif
+                                <input type="hidden" name="status" value="resolved">
+                                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-1.5 px-3 rounded text-xs font-semibold">
+                                    Mark as Recovered
+                                </button>
+                            </form>
+                        @elseif($item->status === 'resolved' && auth()->user()->is_admin)
+                            <form method="POST" action="{{ route('admin.items.reopen', $item) }}" class="mt-3 pt-3 border-t space-y-2">
+                                @csrf
+                                @method('PATCH')
+                                <label class="sr-only" for="reopen-reason-{{ $item->id }}">Reason for reopening</label>
+                                <input id="reopen-reason-{{ $item->id }}" name="reason" required minlength="5" maxlength="1000" placeholder="Reason for reopening" class="w-full border rounded px-2 py-1 text-xs">
+                                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-blue-950 py-1.5 px-3 rounded text-xs font-semibold">
+                                    Reopen Item
+                                </button>
                             </form>
                         @endif
                     @endauth

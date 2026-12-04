@@ -1,36 +1,31 @@
 <?php
 
 use App\Http\Controllers\AdminController;
-use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryClaimController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ClaimController;
 use App\Http\Controllers\ItemController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\CategoryController;
-
-// Route::get('/', function () {
-//     return view('welcome');
-// });
 
 // Public Pages
 Route::get('/', [ItemController::class, 'home'])->name('home');
 Route::get('/lost-items', [ItemController::class, 'lost'])->name('items.lost');
 Route::get('/found-items', [ItemController::class, 'found'])->name('items.found');
-Route::view('/about','about')->name('about');
+Route::view('/about', 'about')->name('about');
 
-// Guest Auth Routes
-Route::middleware('guest')->group(function () {
-    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('/register', [AuthController::class, 'register']);
-    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login']);
-});
+// Constrained to a number so /items/create is not read as an item id.
+Route::get('/items/{item}', [ItemController::class, 'show'])->whereNumber('item')->name('items.show');
+Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
+Route::get('/categories/{category}', [CategoryController::class, 'show'])->name('categories.show');
+Route::get('/categories/{category}/claims', [CategoryClaimController::class, 'show'])->name('categories.claims');
 
 // Authenticated User Pages
-Route::middleware('auth')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-    Route::get('/dashboard', fn() => redirect()->route('home'))->name('dashboard');
+Route::middleware(['auth', 'active'])->group(function () {
+    Route::get('/dashboard', fn () => redirect()->route('home'))->name('dashboard');
 
-    // Items (except index which uses lost/found)
+    // Items: resource routes, with /report-item kept as the entry point for
+    // the create form so existing links keep working.
+    Route::get('/report-item', [ItemController::class, 'create'])->name('items.report');
     Route::resource('items', ItemController::class)->except(['index', 'show']);
     Route::patch('/items/{item}/status', [ItemController::class, 'updateStatus'])->name('items.status');
     Route::patch('/items/{item}/tags/{tag}', [ItemController::class, 'updateTag'])->name('items.tags.update');
@@ -41,19 +36,19 @@ Route::middleware('auth')->group(function () {
 });
 
 // Admin Pages
-
-Route::get('/items/{item}', [ItemController::class, 'show'])->name('items.show');
-Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
-Route::get('/categories/{category}', [CategoryController::class, 'show'])->name('categories.show');
-
-// Admin Routes (Categories management + Admin Panel)
-Route::middleware(['auth', 'admin'])->group(function () {
+Route::middleware(['auth', 'active', 'admin'])->group(function () {
     Route::resource('categories', CategoryController::class)->except(['index', 'show']);
 
     Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
         Route::get('/claims', [AdminController::class, 'claims'])->name('claims');
         Route::patch('/claims/{claim}', [AdminController::class, 'updateClaim'])->name('claims.update');
+        Route::patch('/claims/{claim}/cancel-approval', [AdminController::class, 'cancelApprovedClaim'])->name('claims.cancel');
+        Route::patch('/items/{item}/reopen', [AdminController::class, 'reopenItem'])->name('items.reopen');
+        Route::get('/items/{item}/history', [AdminController::class, 'itemHistory'])->withTrashed()->name('items.history');
+        Route::patch('/items/{item}/restore', [AdminController::class, 'restoreItem'])->withTrashed()->name('items.restore');
         Route::delete('/items/{item}', [AdminController::class, 'destroyItem'])->name('items.destroy');
     });
 });
+
+require __DIR__.'/auth.php';
