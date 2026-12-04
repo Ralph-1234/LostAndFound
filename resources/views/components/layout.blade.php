@@ -26,9 +26,9 @@
                 
 
                 @auth
-                    <!-- <a href="{{ route('items.create') }}" class="bg-green-500 hover:bg-green-600 text-blue-950 font-semibold px-1.5 py-1 rounded">
-                        + Report Item
-                    </a> -->
+                    @if(auth()->user()->is_active)
+                        <a href="{{ route('items.create') }}" class="hover:text-red-300 hover:underline">Report Item</a>
+                    @endif
                     <a href="{{ route('claims.my') }}" class="hover:text-red-300 hover:underline">Claims</a>
                     {{-- <a href="{{ route('about') }}" class="hover:text-red-300 hover:underline">About</a> --}}
 
@@ -73,7 +73,7 @@
         </script>
         @endif
         @if($errors->any())
-            <div class="bg-red-100 border border-red-400 text-red-800 px-4 py-3 rounded">
+            <div id="validation-errors" role="alert" aria-live="assertive" class="bg-red-100 border border-red-400 text-red-800 px-4 py-3 rounded">
                 <ul class="list-disc pl-5">
                     @foreach($errors->all() as $error)
                         <li>{{ $error }}</li>
