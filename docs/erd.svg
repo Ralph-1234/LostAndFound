@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="880" viewBox="0 0 1400 880" font-family="Segoe UI, Arial, sans-serif">
+  <style>
+    .box { fill: #ffffff; stroke: #334155; stroke-width: 1.5; }
+    .hdr { fill: #0f766e; }
+    .hdrtext { fill: #ffffff; font-size: 14px; font-weight: 700; }
+    .col { font-size: 12px; fill: #1e293b; }
+    .key { font-size: 11px; fill: #0f766e; font-weight: 700; }
+    .rel { stroke: #475569; stroke-width: 1.5; fill: none; }
+    .reldash { stroke: #94a3b8; stroke-width: 1.4; fill: none; stroke-dasharray: 5 4; }
+    .card { font-size: 11px; fill: #334155; font-weight: 700; }
+    .note { font-size: 12px; fill: #475569; }
+    .title { font-size: 20px; font-weight: 700; fill: #0f172a; }
+    .sub { font-size: 12px; fill: #64748b; }
+  </style>
+
+  <rect width="1400" height="880" fill="#f8fafc"/>
+  <text x="40" y="34" class="title">University of Baguio Lost &amp; Found — Entity Relationship Diagram</text>
+  <text x="40" y="54" class="sub">PK primary key · FK foreign key · UQ unique · Generated from the migrations on main (216b767)</text>
+
+  <!-- categories -->
+  <rect x="40" y="80" width="250" height="116" rx="6" class="box"/>
+  <path d="M40 86 a6 6 0 0 1 6 -6 h238 a6 6 0 0 1 6 6 v20 h-250 z" class="hdr"/>
+  <text x="52" y="101" class="hdrtext">categories</text>
+  <text x="52" y="126" class="col"><tspan class="key">PK</tspan> id</text>
+  <text x="52" y="144" class="col"><tspan class="key">UQ</tspan> name</text>
+  <text x="52" y="162" class="col">office_location</text>
+  <text x="52" y="180" class="col">created_at / updated_at</text>
+
+  <!-- users -->
+  <rect x="520" y="80" width="250" height="188" rx="6" class="box"/>
+  <path d="M520 86 a6 6 0 0 1 6 -6 h238 a6 6 0 0 1 6 6 v20 h-250 z" class="hdr"/>
+  <text x="532" y="101" class="hdrtext">users</text>
+  <text x="532" y="126" class="col"><tspan class="key">PK</tspan> id</text>
+  <text x="532" y="144" class="col">name</text>
+  <text x="532" y="162" class="col"><tspan class="key">UQ</tspan> email</text>
+  <text x="532" y="180" class="col">password (hashed)</text>
+  <text x="532" y="198" class="col">is_admin</text>
+  <text x="532" y="216" class="col">is_active</text>
+  <text x="532" y="234" class="col">remember_token</text>
+  <text x="532" y="252" class="col">created_at / updated_at</text>
+
+  <!-- admin_audits -->
+  <rect x="1030" y="80" width="250" height="152" rx="6" class="box"/>
+  <path d="M1030 86 a6 6 0 0 1 6 -6 h238 a6 6 0 0 1 6 6 v20 h-250 z" class="hdr"/>
+  <text x="1042" y="101" class="hdrtext">admin_audits</text>
+  <text x="1042" y="126" class="col"><tspan class="key">PK</tspan> id</text>
+  <text x="1042" y="144" class="col">operator</text>
+  <text x="1042" y="162" class="col"><tspan class="key">FK</tspan> target_user_id</text>
+  <text x="1042" y="180" class="col">target_email</text>
+  <text x="1042" y="198" class="col">action</text>
+  <text x="1042" y="216" class="col">created_at</text>
+
+  <!-- items -->
+  <rect x="250" y="330" width="280" height="278" rx="6" class="box"/>
+  <path d="M250 336 a6 6 0 0 1 6 -6 h268 a6 6 0 0 1 6 6 v20 h-280 z" class="hdr"/>
+  <text x="262" y="351" class="hdrtext">items</text>
+  <text x="262" y="376" class="col"><tspan class="key">PK</tspan> id</text>
+  <text x="262" y="394" class="col"><tspan class="key">FK</tspan> user_id → users (cascade)</text>
+  <text x="262" y="412" class="col"><tspan class="key">FK</tspan> category_id → categories (null)</text>
+  <text x="262" y="430" class="col">title</text>
+  <text x="262" y="448" class="col">category (legacy string)</text>
+  <text x="262" y="466" class="col">description</text>
+  <text x="262" y="484" class="col">location</text>
+  <text x="262" y="502" class="col">date_reported</text>
+  <text x="262" y="520" class="col">type (lost | found)</text>
+  <text x="262" y="538" class="col">status (open|claimed|resolved)</text>
+  <text x="262" y="556" class="col">image_path</text>
+  <text x="262" y="574" class="col">deleted_at (soft delete)</text>
+  <text x="262" y="592" class="col">created_at / updated_at</text>
+
+  <!-- claims -->
+  <rect x="680" y="330" width="280" height="260" rx="6" class="box"/>
+  <path d="M680 336 a6 6 0 0 1 6 -6 h268 a6 6 0 0 1 6 6 v20 h-280 z" class="hdr"/>
+  <text x="692" y="351" class="hdrtext">claims</text>
+  <text x="692" y="376" class="col"><tspan class="key">PK</tspan> id</text>
+  <text x="692" y="394" class="col"><tspan class="key">FK</tspan> item_id → items (cascade)</text>
+  <text x="692" y="412" class="col"><tspan class="key">FK</tspan> user_id → users (cascade)</text>
+  <text x="692" y="430" class="col">proof_description</text>
+  <text x="692" y="448" class="col">contact_info</text>
+  <text x="692" y="466" class="col">status (pending|approved|rejected)</text>
+  <text x="692" y="484" class="col"><tspan class="key">UQ</tspan> active_key "item:user"</text>
+  <text x="692" y="502" class="col">decision_reason</text>
+  <text x="692" y="520" class="col">cancelled_at</text>
+  <text x="692" y="538" class="col"><tspan class="key">FK</tspan> cancelled_by → users (null)</text>
+  <text x="692" y="556" class="col">cancellation_reason</text>
+  <text x="692" y="574" class="col">created_at / updated_at</text>
+
+  <!-- tags -->
+  <rect x="40" y="700" width="170" height="98" rx="6" class="box"/>
+  <path d="M40 706 a6 6 0 0 1 6 -6 h158 a6 6 0 0 1 6 6 v20 h-170 z" class="hdr"/>
+  <text x="52" y="721" class="hdrtext">tags</text>
+  <text x="52" y="746" class="col"><tspan class="key">PK</tspan> id</text>
+  <text x="52" y="764" class="col"><tspan class="key">UQ</tspan> name</text>
+  <text x="52" y="782" class="col">created_at / updated_at</text>
+
+  <!-- item_tag pivot -->
+  <rect x="280" y="664" width="290" height="170" rx="6" class="box"/>
+  <path d="M280 670 a6 6 0 0 1 6 -6 h278 a6 6 0 0 1 6 6 v20 h-290 z" class="hdr"/>
+  <text x="292" y="685" class="hdrtext">item_tag  (pivot)</text>
+  <text x="292" y="710" class="col"><tspan class="key">PK</tspan> id</text>
+  <text x="292" y="728" class="col"><tspan class="key">FK</tspan> item_id → items (cascade)</text>
+  <text x="292" y="746" class="col"><tspan class="key">FK</tspan> tag_id → tags (cascade)</text>
+  <text x="292" y="764" class="col">tag_note  ← extra column</text>
+  <text x="292" y="782" class="col">is_primary  ← extra column</text>
+  <text x="292" y="800" class="col"><tspan class="key">UQ</tspan> (item_id, tag_id) composite</text>
+  <text x="292" y="818" class="col">created_at / updated_at</text>
+
+  <!-- item_status_histories -->
+  <rect x="680" y="664" width="290" height="188" rx="6" class="box"/>
+  <path d="M680 670 a6 6 0 0 1 6 -6 h278 a6 6 0 0 1 6 6 v20 h-290 z" class="hdr"/>
+  <text x="692" y="685" class="hdrtext">item_status_histories</text>
+  <text x="692" y="710" class="col"><tspan class="key">PK</tspan> id</text>
+  <text x="692" y="728" class="col"><tspan class="key">FK</tspan> item_id → items (null)</text>
+  <text x="692" y="746" class="col"><tspan class="key">FK</tspan> claim_id → claims (null)</text>
+  <text x="692" y="764" class="col"><tspan class="key">FK</tspan> actor_id → users (null)</text>
+  <text x="692" y="782" class="col">event</text>
+  <text x="692" y="800" class="col">from_status / to_status</text>
+  <text x="692" y="818" class="col">reason</text>
+  <text x="692" y="836" class="col">created_at / updated_at</text>
+
+  <!-- relationships -->
+  <!-- categories 1 - * items -->
+  <path d="M165 196 V 420 H 250" class="rel"/>
+  <text x="175" y="214" class="card">1</text>
+  <text x="228" y="412" class="card">*</text>
+
+  <!-- users 1 - * items -->
+  <path d="M520 180 H 420 V 330" class="rel"/>
+  <text x="500" y="172" class="card">1</text>
+  <text x="426" y="324" class="card">*</text>
+
+  <!-- users 1 - * claims -->
+  <path d="M770 180 H 820 V 330" class="rel"/>
+  <text x="778" y="172" class="card">1</text>
+  <text x="826" y="324" class="card">*</text>
+
+  <!-- items 1 - * claims -->
+  <path d="M530 400 H 680" class="rel"/>
+  <text x="540" y="393" class="card">1</text>
+  <text x="664" y="393" class="card">*</text>
+
+  <!-- items 1 - * item_tag -->
+  <path d="M390 608 V 664" class="rel"/>
+  <text x="396" y="626" class="card">1</text>
+  <text x="396" y="658" class="card">*</text>
+
+  <!-- tags 1 - * item_tag -->
+  <path d="M210 749 H 280" class="rel"/>
+  <text x="218" y="742" class="card">1</text>
+  <text x="264" y="742" class="card">*</text>
+
+  <!-- items 1 - * item_status_histories -->
+  <path d="M530 580 H 600 V 700 H 680" class="rel"/>
+  <text x="540" y="573" class="card">1</text>
+  <text x="662" y="694" class="card">*</text>
+
+  <!-- claims 1 - * item_status_histories -->
+  <path d="M820 590 V 664" class="rel"/>
+  <text x="826" y="610" class="card">1</text>
+  <text x="826" y="658" class="card">*</text>
+
+  <!-- users 1 - * admin_audits -->
+  <path d="M770 140 H 1030" class="reldash"/>
+  <text x="780" y="133" class="card">1</text>
+  <text x="1014" y="133" class="card">*</text>
+
+  <!-- users (actor) - histories -->
+  <path d="M700 268 H 660 V 640 H 1000 V 760 H 970" class="reldash"/>
+
+  <!-- legend -->
+  <rect x="1030" y="300" width="330" height="300" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="1046" y="326" class="hdrtext" fill="#0f172a">Relationships</text>
+  <text x="1046" y="352" class="note">One-to-many</text>
+  <text x="1046" y="372" class="note">• categories 1 → * items</text>
+  <text x="1046" y="390" class="note">• users 1 → * items</text>
+  <text x="1046" y="408" class="note">• items 1 → * claims</text>
+  <text x="1046" y="426" class="note">• users 1 → * claims</text>
+  <text x="1046" y="456" class="note">Many-to-many (pivot with extra columns)</text>
+  <text x="1046" y="476" class="note">• items * ↔ * tags, through item_tag</text>
+  <text x="1046" y="494" class="note">  pivot: tag_note, is_primary</text>
+  <text x="1046" y="512" class="note">  composite unique (item_id, tag_id)</text>
+  <text x="1046" y="542" class="note">Has-many-through</text>
+  <text x="1046" y="562" class="note">• categories → items → claims</text>
+  <text x="1046" y="580" class="note">  Category::claims()</text>
+</svg>
