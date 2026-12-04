@@ -33,6 +33,18 @@
             @if($item->tags->isEmpty())
                 <p class="text-xs text-gray-500">No tags attached.</p>
             @else
+                {{-- The tags and their pivot data are public, because they describe the item. --}}
+                <ul class="mb-4 space-y-1">
+                    @foreach($item->tags as $tag)
+                        <li class="text-xs text-gray-700">
+                            <strong>#{{ $tag->name }}</strong>
+                            @if($tag->pivot->tag_note) — Note: <em>{{ $tag->pivot->tag_note }}</em> @endif
+                            @if($tag->pivot->is_primary) <span class="text-gray-500">[Primary]</span> @endif
+                        </li>
+                    @endforeach
+                </ul>
+
+                {{-- Only the owner or an admin may change the notes. --}}
                 @auth
                     @if(auth()->id() === $item->user_id || auth()->user()->is_admin)
                         <form method="POST" action="{{ route('items.tags.update', [$item, $item->tags->first()]) }}" class="space-y-3">
