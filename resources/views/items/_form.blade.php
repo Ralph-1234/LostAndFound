@@ -59,6 +59,13 @@
             </label>
         @endforeach
     </div>
+    @if(isset($item))
+        <label class="inline-flex items-center gap-2 text-xs text-red-700">
+            <input type="checkbox" name="clear_tags" value="1">
+            Remove all tags from this item
+        </label>
+        <p class="text-xs text-gray-500">Existing tags and notes are kept when you save without changing the selection. Select this option to remove all tags.</p>
+    @endif
     <input type="text" name="tag_note" value="{{ old('tag_note') }}" placeholder="Tag note (e.g., Scratch on left side)" class="w-full border rounded px-2 py-1 text-xs">
     @error('tag_note') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
 </div>
