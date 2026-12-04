@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Models\Item;
+use App\Models\Category;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -49,6 +51,16 @@ class PageRenderingTest extends TestCase
             ->assertOk()
             ->assertSee('Found Items Directory')
             ->assertSee('Search');
+    }
+
+    public function test_public_item_page_does_not_show_the_reporters_name(): void
+    {
+        $reporter = User::factory()->create(['name' => 'Private Reporter Name']);
+        $item = Item::factory()->for($reporter)->for(Category::factory(), 'categoryModel')->create();
+
+        $this->get(route('items.show', $item))
+            ->assertOk()
+            ->assertDontSee('Private Reporter Name');
     }
 
     public function test_report_form_renders_for_an_authenticated_user(): void

@@ -36,6 +36,7 @@ class UpdateItemRequest extends FormRequest
             'tags' => ['nullable', 'array'],
             'tags.*' => ['exists:tags,id'],
             'tag_note' => ['nullable', 'string', 'max:100'],
+            'clear_tags' => ['sometimes', 'accepted'],
         ];
     }
 }

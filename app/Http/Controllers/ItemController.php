@@ -156,15 +156,23 @@ class ItemController extends Controller
         }
         $validated['category'] = $cat?->name;
 
+        $tagIds = $validated['tags'] ?? [];
+        $tagNote = $validated['tag_note'] ?? null;
+        unset($validated['tags'], $validated['tag_note'], $validated['clear_tags']);
         $item->update($validated);
 
-        $syncData = [];
-        foreach ($validated['tags'] ?? [] as $index => $tagId) {
-            $syncData[$tagId] = [
-                'tag_note' => $validated['tag_note'] ?? null,
-            ];
+        if ($request->boolean('clear_tags')) {
+            $item->tags()->detach();
+        } elseif ($tagIds !== []) {
+            $currentNotes = $item->tags()->pluck('tag_note', 'tags.id');
+            $syncData = [];
+
+            foreach ($tagIds as $tagId) {
+                $syncData[$tagId] = ['tag_note' => $currentNotes[$tagId] ?? $tagNote];
+            }
+
+            $item->tags()->sync($syncData);
         }
-        $item->tags()->sync($syncData);
 
         return redirect()->route('items.my')->with('success', 'Item updated successfully!');
     }

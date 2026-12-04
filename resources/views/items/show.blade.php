@@ -6,7 +6,7 @@
                 {{ $item->categoryModel?->name ?? $item->category }} ({{ $item->type }})
             </span>
             <h1 class="text-2xl font-bold mt-2">{{ $item->title }}</h1>
-            <p class="text-sm text-gray-500">Location: {{ $item->location }} • Date: {{ $item->formatted_date }} • By: {{ $item->user->name }}</p>
+            <p class="text-sm text-gray-500">Location: {{ $item->location }} • Date: {{ $item->formatted_date }}</p>
         </div>
 
         @auth
