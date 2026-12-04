@@ -21,9 +21,12 @@
                     <td class="p-4">{{ $claim->contact_info }}</td>
                     <td class="p-4">
                         <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase
-                            {{ $claim->status === 'approved' ? 'bg-green-100 text-green-800' : ($claim->status === 'rejected' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800') }}">
-                            {{ $claim->status }}
+                            {{ $claim->cancelled_at ? 'bg-gray-100 text-gray-700' : ($claim->status === 'approved' ? 'bg-green-100 text-green-800' : ($claim->status === 'rejected' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800')) }}">
+                            {{ $claim->cancelled_at ? 'cancelled' : $claim->status }}
                         </span>
+                        @if($claim->decision_reason || $claim->cancellation_reason)
+                            <p class="mt-1 text-xs text-gray-600">{{ $claim->cancellation_reason ?? $claim->decision_reason }}</p>
+                        @endif
                     </td>
                     <td class="p-4 text-gray-500">{{ $claim->created_at->format('M d, Y') }}</td>
                 </tr>

@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\NoProfanityOrPlaceholder;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use App\Rules\NoProfanityOrPlaceholder;
 
 class StoreItemRequest extends FormRequest
 {
@@ -13,7 +13,7 @@ class StoreItemRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return $this->user() !== null;
     }
 
     /**
@@ -24,10 +24,10 @@ class StoreItemRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => ['required', 'string', 'max:255', new NoProfanityOrPlaceholder()],
+            'title' => ['required', 'string', 'max:255', new NoProfanityOrPlaceholder],
             'type' => ['required', 'in:lost,found'],
             'category_id' => ['required', 'exists:categories,id'],
-            'location' => ['required', 'string', 'max:255', new NoProfanityOrPlaceholder()],
+            'location' => ['required', 'string', 'max:255', new NoProfanityOrPlaceholder],
             'date_reported' => ['required', 'date', 'before_or_equal:today'],
             'description' => ['required', 'string', 'min:5'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
