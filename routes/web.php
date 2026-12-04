@@ -16,8 +16,9 @@ Route::view('/about', 'about')->name('about');
 // Constrained to a number so /items/create is not read as an item id.
 Route::get('/items/{item}', [ItemController::class, 'show'])->whereNumber('item')->name('items.show');
 Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
-Route::get('/categories/{category}', [CategoryController::class, 'show'])->name('categories.show');
-Route::get('/categories/{category}/claims', [CategoryClaimController::class, 'show'])->name('categories.claims');
+// Constrained to a number so /categories/create is not read as a category id.
+Route::get('/categories/{category}', [CategoryController::class, 'show'])->whereNumber('category')->name('categories.show');
+Route::get('/categories/{category}/claims', [CategoryClaimController::class, 'show'])->whereNumber('category')->name('categories.claims');
 
 // Authenticated User Pages
 Route::middleware(['auth', 'active'])->group(function () {
