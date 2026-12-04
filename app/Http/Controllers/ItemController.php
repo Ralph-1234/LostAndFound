@@ -23,8 +23,8 @@ class ItemController extends Controller
 
     public function home()
     {
-        $recentLost = Item::with(['user', 'categoryModel', 'tags'])->withCount('claims')->where('type', 'lost')->where('status', 'open')->latest()->take(4)->get();
-        $recentFound = Item::with(['user', 'categoryModel', 'tags'])->withCount('claims')->where('type', 'found')->where('status', 'open')->latest()->take(4)->get();
+        $recentLost = Item::with(['user', 'category', 'tags'])->withCount('claims')->where('type', 'lost')->where('status', 'open')->latest()->take(4)->get();
+        $recentFound = Item::with(['user', 'category', 'tags'])->withCount('claims')->where('type', 'found')->where('status', 'open')->latest()->take(4)->get();
         $stats = [
             'lost' => Item::where('type', 'lost')->where('status', 'open')->count(),
             'found' => Item::where('type', 'found')->where('status', 'open')->count(),
@@ -42,7 +42,7 @@ class ItemController extends Controller
             'search' => 'nullable|string|max:255',
         ]);
 
-        $query = Item::with(['user', 'categoryModel', 'tags'])->withCount('claims')->where('type', 'lost')->latest();
+        $query = Item::with(['user', 'category', 'tags'])->withCount('claims')->where('type', 'lost')->latest();
         $query->where('status', $request->filled('status') ? $request->status : 'open');
 
         if ($request->filled('search')) {
@@ -69,7 +69,7 @@ class ItemController extends Controller
         ]);
 
 
-        $query = Item::with(['user', 'categoryModel', 'tags', 'claims'])->withCount('claims')->where('type', 'found')->latest();
+        $query = Item::with(['user', 'category', 'tags', 'claims'])->withCount('claims')->where('type', 'found')->latest();
         $query->where('status', $request->filled('status') ? $request->status : 'open');
 
         if ($request->filled('search')) {
@@ -99,7 +99,6 @@ class ItemController extends Controller
     {
 
         $validated = $request->validated();
-        $cat = Category::find($validated['category_id']);
 
         $imagePath = $request->hasFile('image')
             ? $this->storeSanitizedImage($request->file('image'))
@@ -109,7 +108,6 @@ class ItemController extends Controller
             $item = Item::create([
                 'user_id' => $request->user()->id,
                 'category_id' => $validated['category_id'],
-                'category' => $cat?->name,
                 'title' => $validated['title'],
                 'type' => $validated['type'],
                 'location' => $validated['location'],
@@ -135,7 +133,7 @@ class ItemController extends Controller
     }
 
     public function show(Item $item) {
-        $item->load(['user', 'categoryModel', 'tags', 'claims.user']);
+        $item->load(['user', 'category', 'tags', 'claims.user']);
         $allTags = Tag::all();
         return view('items.show', compact('item', 'allTags'));
     }
@@ -149,12 +147,10 @@ class ItemController extends Controller
 
     public function update(UpdateItemRequest $request, Item $item) {
         $validated = $request->validated();
-        $cat = Category::find($validated['category_id']);
 
         if ($request->hasFile('image')) {
             $validated['image_path'] = $this->storeSanitizedImage($request->file('image'));
         }
-        $validated['category'] = $cat?->name;
 
         $tagIds = $validated['tags'] ?? [];
         $tagNote = $validated['tag_note'] ?? null;
@@ -254,7 +250,7 @@ class ItemController extends Controller
     }
     public function myItems(Request $request)
     {
-        $items = Item::with(['categoryModel', 'tags'])
+        $items = Item::with(['category', 'tags'])
             ->withCount('claims')
             ->where('user_id', $request->user()->id)
             ->latest()

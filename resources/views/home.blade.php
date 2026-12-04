@@ -47,7 +47,7 @@
                     <div class="w-full h-40 bg-gray-100 flex items-center justify-center text-gray-400 text-sm">No Image</div>
                 @endif
                 <div class="p-3">
-                    <span class="text-xs bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-semibold">{{ $item->categoryModel->name }}</span>
+                    <span class="text-xs bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-semibold">{{ $item->category->name }}</span>
                     <h3 class="font-bold text-lg mt-1">{{ $item->title }}</h3>
                     <p class="text-sm text-gray-500">📍 {{ $item->location }}</p>
                     <p class="text-xs text-gray-400 mt-1">{{ $item->date_reported->format('M d, Y') }}</p>
@@ -74,7 +74,7 @@
                     <div class="w-full h-40 bg-gray-100 flex items-center justify-center text-gray-400 text-sm">No Image</div>
                 @endif
                 <div class="p-3">
-                    <span class="text-xs bg-red-100 text-red-800 px-2 py-0.5 rounded font-semibold">{{ $item->categoryModel->name }}</span>
+                    <span class="text-xs bg-red-100 text-red-800 px-2 py-0.5 rounded font-semibold">{{ $item->category->name }}</span>
                     <h3 class="font-bold text-lg mt-1">{{ $item->title }}</h3>
                     <p class="text-sm text-gray-500">📍 {{ $item->location }}</p>
                     <p class="text-xs text-gray-400 mt-1">{{ $item->date_reported->format('M d, Y') }}</p>

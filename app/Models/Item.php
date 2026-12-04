@@ -18,7 +18,6 @@ class Item extends Model
         'user_id',
         'category_id',
         'title',
-        'category',
         'description',
         'location',
         'date_reported',
@@ -61,10 +60,8 @@ class Item extends Model
     /**
      * The category this item belongs to.
      *
-     * Named categoryModel because the items table still carries the older
-     * category string alongside the foreign key.
      */
-    public function categoryModel(): BelongsTo
+    public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class, 'category_id');
     }

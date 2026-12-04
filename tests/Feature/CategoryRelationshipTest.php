@@ -15,7 +15,7 @@ class CategoryRelationshipTest extends TestCase
     public function test_a_category_has_many_items(): void
     {
         $category = Category::factory()->create();
-        Item::factory()->count(3)->for($category, 'categoryModel')->create();
+        Item::factory()->count(3)->for($category, 'category')->create();
         Item::factory()->create();
 
         $this->assertCount(3, $category->items);
@@ -25,19 +25,32 @@ class CategoryRelationshipTest extends TestCase
     public function test_an_item_belongs_to_a_category(): void
     {
         $category = Category::firstOrCreate(['name' => 'Keys']);
-        $item = Item::factory()->for($category, 'categoryModel')->create();
+        $item = Item::factory()->for($category, 'category')->create();
 
-        $this->assertSame('Keys', $item->categoryModel->name);
+        $this->assertSame('Keys', $item->category->name);
     }
 
-    public function test_deleting_a_category_leaves_its_items_without_one(): void
+    public function test_a_category_with_items_cannot_be_deleted(): void
     {
         $category = Category::factory()->create();
-        $item = Item::factory()->for($category, 'categoryModel')->create();
+        $item = Item::factory()->for($category, 'category')->create();
 
-        $category->delete();
+        try {
+            $category->delete();
+            $this->fail('A category used by an item must be restricted from deletion.');
+        } catch (QueryException) {
+            $this->assertSame($category->id, $item->fresh()->category_id);
+        }
+    }
 
-        $this->assertNull($item->fresh()->category_id);
+    public function test_renaming_a_category_updates_the_name_seen_by_its_items(): void
+    {
+        $category = Category::factory()->create(['name' => 'Old name']);
+        $item = Item::factory()->for($category, 'category')->create();
+
+        $category->update(['name' => 'New name']);
+
+        $this->assertSame('New name', $item->fresh()->category->name);
     }
 
     public function test_an_item_cannot_reference_a_category_that_does_not_exist(): void

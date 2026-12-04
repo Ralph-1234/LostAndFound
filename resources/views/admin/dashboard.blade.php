@@ -56,7 +56,7 @@
                     <td class="p-4 uppercase text-xs font-bold {{ $item->type === 'lost' ? 'text-red-600' : 'text-emerald-600' }}">
                         {{ $item->type }}
                     </td>
-                    <td class="p-4">{{ $item->categoryModel->name }}</td>
+                    <td class="p-4">{{ $item->category->name }}</td>
                     <td class="p-4">{{ $item->location }}</td>
                     <td class="p-4">{{ $item->user->name }}</td>
                     <td class="p-4 uppercase text-xs font-semibold">{{ $item->trashed() ? 'archived' : $item->status }}</td>

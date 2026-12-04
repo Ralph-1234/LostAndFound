@@ -12,7 +12,7 @@
         <div class="p-4">
             <div class="flex justify-between items-center mb-1">
                 <span class="text-xs bg-blue-100 text-blue-800 px-2 py-0.5 rounded font-semibold">
-                    {{ $item->categoryModel?->name ?? $item->category }}
+                    {{ $item->category->name }}
                 </span>
                 <span class="text-xs font-bold uppercase {{ $item->status === 'resolved' ? 'text-gray-500' : 'text-emerald-600' }}">
                     {{ $item->status }}

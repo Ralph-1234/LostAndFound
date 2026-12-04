@@ -38,7 +38,7 @@
                 @endif
                 <div class="p-5">
                     <div class="flex justify-between items-center mb-2">
-                        <a href="{{ route('categories.claims', $item->categoryModel) }}" class="text-xs bg-red-100 text-red-800 px-2.5 py-0.5 rounded-full font-semibold hover:bg-red-200">{{ $item->categoryModel->name }}</a>
+                        <a href="{{ route('categories.claims', $item->category) }}" class="text-xs bg-red-100 text-red-800 px-2.5 py-0.5 rounded-full font-semibold hover:bg-red-200">{{ $item->category->name }}</a>
                         <span class="text-xs uppercase font-bold {{ $item->status === 'resolved' ? 'text-green-600' : 'text-amber-600' }}">
                             {{ $item->status }}
                         </span>

@@ -3,7 +3,7 @@
     <div class="flex justify-between items-start">
         <div>
             <span class="text-xs uppercase font-bold px-2 py-1 rounded bg-blue-100 text-blue-800">
-                {{ $item->categoryModel?->name ?? $item->category }} ({{ $item->type }})
+                {{ $item->category->name }} ({{ $item->type }})
             </span>
             <h1 class="text-2xl font-bold mt-2">{{ $item->title }}</h1>
             <p class="text-sm text-gray-500">Location: {{ $item->location }} • Date: {{ $item->formatted_date }}</p>

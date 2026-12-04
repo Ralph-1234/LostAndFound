@@ -27,7 +27,7 @@ class AdminController extends Controller
             'users' => User::count(),
         ];
 
-        $items = Item::withTrashed()->with(['user', 'categoryModel'])->latest()->paginate(10);
+        $items = Item::withTrashed()->with(['user', 'category'])->latest()->paginate(10);
 
         return view('admin.dashboard', compact('stats', 'items'));
     }

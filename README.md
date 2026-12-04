@@ -210,10 +210,13 @@ administrator access.
 
 These are open and tracked, and are listed here so a reader is not surprised by them:
 
-- The `items` table stores the category twice, as `category_id` and an older `category` string. Renaming a category does not update the string.
 - The item page names the reporter, while the directories deliberately do not.
 - Saving an item edit without ticking any tag detaches every tag on the item, along with the notes on them.
 - There is no automated CI, so test results are whatever the last person ran locally.
+
+Items refer to categories through `category_id` as the single source of truth.
+Categories assigned to an item cannot be deleted, preserving the category
+context of the report and its claim history.
 
 ## Data and release policy
 

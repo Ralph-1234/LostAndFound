@@ -56,7 +56,7 @@ class PageRenderingTest extends TestCase
     public function test_public_item_page_does_not_show_the_reporters_name(): void
     {
         $reporter = User::factory()->create(['name' => 'Private Reporter Name']);
-        $item = Item::factory()->for($reporter)->for(Category::factory(), 'categoryModel')->create();
+        $item = Item::factory()->for($reporter)->for(Category::factory(), 'category')->create();
 
         $this->get(route('items.show', $item))
             ->assertOk()

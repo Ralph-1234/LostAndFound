@@ -71,7 +71,6 @@ class ItemFactory extends Factory
         return [
             'user_id' => User::factory(),
             'category_id' => fn (): int => Category::firstOrCreate(['name' => $category])->id,
-            'category' => $category,
             'title' => fake()->randomElement(self::TITLES_BY_CATEGORY[$category]),
             'description' => fake()->randomElement(self::DESCRIPTIONS),
             'location' => fake()->randomElement(self::LOCATIONS),

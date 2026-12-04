@@ -16,10 +16,10 @@ class CategoryClaimsPageTest extends TestCase
     public function test_a_category_reaches_its_claims_through_its_items(): void
     {
         $category = Category::firstOrCreate(['name' => 'Keys']);
-        $item = Item::factory()->for($category, 'categoryModel')->create();
+        $item = Item::factory()->for($category, 'category')->create();
         Claim::factory()->for($item)->create();
 
-        $otherItem = Item::factory()->for(Category::firstOrCreate(['name' => 'Books']), 'categoryModel')->create();
+        $otherItem = Item::factory()->for(Category::firstOrCreate(['name' => 'Books']), 'category')->create();
         Claim::factory()->for($otherItem)->create();
 
         $this->assertCount(1, $category->claims);
@@ -29,7 +29,7 @@ class CategoryClaimsPageTest extends TestCase
     public function test_the_page_shows_the_claims_reached_through_the_items(): void
     {
         $category = Category::firstOrCreate(['name' => 'Keys']);
-        $item = Item::factory()->for($category, 'categoryModel')->create(['title' => 'Dorm Key with Red Lanyard']);
+        $item = Item::factory()->for($category, 'category')->create(['title' => 'Dorm Key with Red Lanyard']);
         Claim::factory()->for($item)->create(['proof_description' => 'There is a red keychain with a small bell attached.']);
 
         $this->get(route('categories.claims', $category))
@@ -60,11 +60,11 @@ class CategoryClaimsPageTest extends TestCase
             return $count;
         };
 
-        Item::factory()->count(2)->for($category, 'categoryModel')->create()
+        Item::factory()->count(2)->for($category, 'category')->create()
             ->each(fn (Item $item) => Claim::factory()->for($item)->create());
         $small = $countQueries();
 
-        Item::factory()->count(10)->for($category, 'categoryModel')->create()
+        Item::factory()->count(10)->for($category, 'category')->create()
             ->each(fn (Item $item) => Claim::factory()->for($item)->create());
         $large = $countQueries();
 

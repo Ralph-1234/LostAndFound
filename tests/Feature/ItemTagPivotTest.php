@@ -17,7 +17,7 @@ class ItemTagPivotTest extends TestCase
     public function test_updating_item_without_a_tag_selection_keeps_tags_and_notes(): void
     {
         $user = User::factory()->create();
-        $item = Item::factory()->for($user)->for(Category::factory(), 'categoryModel')->create();
+        $item = Item::factory()->for($user)->for(Category::factory(), 'category')->create();
         $tag = Tag::factory()->create();
         $item->tags()->attach($tag, ['tag_note' => 'Preserve this note.']);
 
@@ -32,7 +32,7 @@ class ItemTagPivotTest extends TestCase
     public function test_updating_item_can_remove_one_tag_and_keep_the_other_note(): void
     {
         $user = User::factory()->create();
-        $item = Item::factory()->for($user)->for(Category::factory(), 'categoryModel')->create();
+        $item = Item::factory()->for($user)->for(Category::factory(), 'category')->create();
         $kept = Tag::factory()->create();
         $removed = Tag::factory()->create();
         $item->tags()->attach([
@@ -51,7 +51,7 @@ class ItemTagPivotTest extends TestCase
     public function test_updating_item_can_explicitly_remove_all_tags(): void
     {
         $user = User::factory()->create();
-        $item = Item::factory()->for($user)->for(Category::factory(), 'categoryModel')->create();
+        $item = Item::factory()->for($user)->for(Category::factory(), 'category')->create();
         $item->tags()->attach(Tag::factory()->create(), ['tag_note' => 'Clear me.']);
 
         $this->actingAs($user)
