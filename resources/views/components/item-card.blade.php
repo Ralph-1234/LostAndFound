@@ -24,22 +24,21 @@
             <p class="text-xs text-gray-500 mt-1">📍 {{ $item->location }} • {{ $item->formatted_date }}</p>
             <p class="text-xs text-gray-400 mt-1">Claims: {{ $item->claims_count ?? 0 }}</p>
 
-            <!-- Pivot Tags Display -->
             <div class="flex flex-wrap gap-1 mt-2">
                 @foreach($item->tags as $tag)
-                    <span class="text-[11px] bg-gray-100 border px-2 py-0.5 rounded text-gray-700">
-                        #{{ $tag->name }} ({{ $tag->pivot->tag_note }})
-                    </span>
+                <span class="text-[11px] bg-gray-100 border px-2 py-0.5 rounded text-gray-700">
+                    #{{ $tag->name }}@if($tag->pivot->tag_note) ({{ $tag->pivot->tag_note }})@endif
+                </span>
                 @endforeach
             </div>
         </div>
     </div>
 
     <div class="px-4 py-2 bg-gray-50 border-t flex justify-between items-center text-xs">
-        <a href="{{ route('items.show', $item) }}" class="text-blue-700 font-semibold hover:underline">View Details &rarr;</a>
+        <a href="{{ route('items.show', $item) }}" class="text-blue-700 font-semibold hover:underline">View Details & Edit Tag Notes &rarr;</a>
         @auth
             @if(auth()->id() === $item->user_id || auth()->user()->is_admin)
-                <a href="{{ route('items.edit', $item) }}" class="text-amber-600 font-semibold hover:underline">Edit</a>
+                <a href="{{ route('items.edit', $item) }}" class="text-gray-600 font-semibold hover:underline">Edit</a>
             @endif
         @endauth
     </div>

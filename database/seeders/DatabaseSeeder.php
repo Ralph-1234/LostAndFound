@@ -12,7 +12,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $admin = User::create([
-            'name' => 'Campus Admin',
+            'name' => 'Admin',
             'email' => 'admin@university.edu',
             'password' => 'password123',
         ]);
