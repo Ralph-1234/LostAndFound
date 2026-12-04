@@ -2,24 +2,32 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
+use App\Models\Tag;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $admin = User::create([
+            'name' => 'Campus Admin',
+            'email' => 'admin@university.edu',
+            'password' => 'password123',
         ]);
+        $admin->is_admin = true;
+        $admin->save();
+
+        foreach (['Electronics', 'ID/Cards', 'Books', 'Bags', 'Keys', 'Clothing', 'Other'] as $name) {
+            Category::create([
+                'name' => $name,
+                'office_location' => 'Security Office (UB GYM)',
+            ]);
+        }
+
+        foreach (['Urgent', 'Fragile', 'Has Sticker', 'Black', 'Blue', 'Valuable'] as $tagName) {
+            Tag::create(['name' => $tagName]);
+        }
     }
 }

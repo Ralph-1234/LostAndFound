@@ -10,12 +10,18 @@
             <label class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
             <input type="email" name="email" value="{{ old('email') }}" required autofocus
                    class="w-full border rounded-lg px-3 py-2">
+            @error('email')
+                <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
+            @enderror
         </div>
 
         <div>
             <label class="block text-sm font-semibold text-gray-700 mb-1">Password</label>
             <input type="password" name="password" required
                    class="w-full border rounded-lg px-3 py-2">
+            @error('password')
+                <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
+            @enderror
         </div>
 
         <div class="flex items-center">

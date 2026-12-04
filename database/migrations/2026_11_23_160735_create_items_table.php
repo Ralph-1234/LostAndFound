@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('title');
             $table->string('category'); // Electronics, ID/Cards, Books, Bags, Keys, Clothing, Other
             $table->text('description');
-            $table->string('location'); // e.g., Main Library, Engineering Bldg
+            $table->string('location'); // e.g., Main Library, F Building, etc
             $table->date('date_reported');
             $table->enum('type', ['lost', 'found']);
             $table->enum('status', ['open', 'claimed', 'resolved'])->default('open');
